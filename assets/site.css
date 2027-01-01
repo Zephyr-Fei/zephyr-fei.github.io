@@ -48,9 +48,7 @@ header{padding-bottom:20px;font-family:var(--sans)}
 #appearance{font-family:Georgia,serif;font-size:.92rem}
 #back{font-size:.9rem}
 h1{line-height:1.75;font:700 1.9rem/1.75 var(--sans);letter-spacing:.02em;margin:20px 0 18px}
-html[lang=en][data-page=home] h1{font-variant:small-caps}
-[data-page=home] h1{margin-bottom:0}
-#motto{font:1.1rem/1.8 KaiTi,STKaiti,"Kaiti SC","Songti SC",serif;letter-spacing:.09em;color:var(--ink);margin:3px 0 18px}
+html[lang=en][data-page=home] h1{text-transform:uppercase}
 nav{gap:4px 18px;flex-wrap:wrap}
 nav a{color:var(--muted);padding-block:2px;font-size:.92rem}
 nav a:hover,nav [aria-current]{color:var(--ink);text-decoration:none}

@@ -232,7 +232,6 @@ function render() {
   const person=words(data.name);
   const h1=$("h1");
   h1.textContent=isHome?t(person+" 的主页","Homepage of "+person):t(...names[route]);
-  $("#motto").hidden=!isHome;
   root.dataset.page=route;
   document.title=h1.textContent;
   $("#back").hidden=isHome;
