@@ -264,6 +264,10 @@ select{width:49%}
   #sky .stokes{top:61%}
 }
 
+@media(max-width:380px){
+  #sky .quotient{left:41%;top:31px}
+}
+
 /* The greeting leaves with its canvas. The rest of the site has no running effects. */
 #intro{display:none}
 .arriving #intro{
