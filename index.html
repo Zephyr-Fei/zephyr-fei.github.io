@@ -3,30 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Homepage of Frei</title>
-  <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="assets/site.css?v=frei2">
+  <title>Frei</title>
+  <link rel="icon" href="assets/mark.svg?v=flight1">
+  <link rel="stylesheet" href="assets/site.css?v=flight1">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <script defer src="content.js?v=19frei"></script>
+  <script defer src="content.js?v=flight1"></script>
   <script defer src="vendor/katex/katex.min.js"></script>
-  <script defer src="assets/site.js?v=frei2"></script>
+  <script defer src="assets/site.js?v=flight1"></script>
+  <script defer src="assets/flight.js?v=flight1"></script>
 </head>
 <body>
-  <header class="wrap">
-    <div class="bar">
-      <a id="back" href="#home" hidden></a>
+  <div class="layout">
+    <header class="rail">
+      <div class="identity">
+        <a href="#home" id="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 76 72" fill="currentColor">
+  <path d="M3 69Q14 55 20 32C22 23 27 16 39 13C55 9 64 5 73 1Q63 15 35 22Q28 24 26 30L23 39C30 34 39 35 50 29Q44 39 22 43C17 57 10 65 3 69Z"/>
+  <path d="M29 31C36 21 50 25 65 15C57 27 43 24 29 31ZM18 33C18 22 11 18 1 15Q18 15 22 22Z"/>
+</svg>
+<span>Frei</span></a>
+        <p id="summary" hidden></p>
+        <div id="contact"></div>
+      </div>
+      <nav id="links"></nav>
       <div class="tools">
         <button type="button" id="language"></button>
         <button type="button" id="theme"></button>
         <button type="button" id="appearance" aria-haspopup="dialog" aria-controls="settings">Aa</button>
       </div>
-    </div>
-    <h1>Homepage of Frei</h1>
-    <nav id="links"></nav>
-  </header>
-  <main>
-    <div class="wrap" id="pages">
-      <div id="view-home"></div>
+    </header>
+    <main id="pages">
+      <h1 id="title"></h1>
+      <div id="view-home">
+        <div id="flight" aria-hidden="true"></div>
+        <div id="profile"></div>
+      </div>
+      <div id="view-thoughts" hidden></div>
       <div id="view-notes" hidden>
         <div class="row">
           <h2 id="library"></h2>
@@ -57,8 +68,8 @@
         <div id="result" role="status"></div>
       </div>
       <div id="view-projects" hidden></div>
-    </div>
-  </main>
+    </main>
+  </div>
   <dialog id="settings" aria-labelledby="styling">
     <form method="dialog">
       <div class="row"><h2 id="styling"></h2><button id="done" autofocus>×</button></div>

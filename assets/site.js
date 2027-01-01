@@ -8,9 +8,17 @@ const pref = {...defaults};
 try { Object.assign(pref, JSON.parse(localStorage.getItem("frei-v1"))); } catch {}
 const t = (zh,en) => pref.lang==="zh"?zh:en;
 const words = field => typeof field==="string"?field:(field?.[pref.lang] || field?.zh || field?.en || "");
-const names = {home:["首页","Home"],projects:["小作品","Mini projects"],notes:["数学笔记","Notes"],math:["公式演示","Math demo"]};
-const sections = {about:["关于我","About me"],education:["教育经历","Education"],interests:["学习兴趣","Academic interests"],contact:["联系方式","Contact"]};
+const names = {home:["首页","Home"],notes:["笔记","Notes"],projects:["作品","Projects"],thoughts:["随笔","Thoughts"],math:["公式演示","Math lab"]};
+const sections = {about:["关于我","About"],education:["教育经历","Education"],interests:["学习兴趣","Interests"]};
 const icons = {
+  home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',
+  notes:'<path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14Z"/>',
+  projects:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  thoughts:'<path d="M5 18C4 12 7 5 21 3q-1 14-14 15M3 21 15 9m-4 4h6"/>',
+  math:'<path d="M3 20q4 3 5-3L11 6q1-5 5-3M5 10h10m0 3 6 7m0-7-6 7"/>',
+  mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/>',
+  github:'<path d="M9 21v-3.5c-4 1.3-4-2-5-2.5M15 21v-3.5c0-1-.2-1.7-.8-2.3C17.8 14.8 20 13 20 9c0-1.4-.5-2.6-1.5-3.5.4-1.2.3-2.3 0-3.2-1.3 0-2.5.5-3.6 1.3a12 12 0 0 0-5.8 0C8 2.8 6.8 2.3 5.5 2.3c-.3.9-.4 2 0 3.2A4.6 4.6 0 0 0 4 9c0 4 2.2 5.8 5.8 6.2-.6.6-.8 1.3-.8 2.3"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   moon:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
   sun:'<circle cx="12" cy="12" r="4.3"/><path d="M12 1.5v2M12 20.5v2M1.5 12h2m17 0h2M4.5 4.5 6 6m12 12 1.5 1.5M4.5 19.5 6 18M18 6l1.5-1.5"/>',
   open:'<path d="M5 19 19 5M6 5h13v13"/>',
@@ -80,7 +88,7 @@ function settings() {
   }
 }
 function home() {
-  const box=$("#view-home");
+  const box=$("#profile");
   box.replaceChildren();
   function section(key) {
     const sec=add(box,"section");
@@ -91,7 +99,7 @@ function home() {
   const bio=section("about");
   const url=safeURL(data.github,true);
   if(words(data.bio))add(bio,"p",words(data.bio));
-  else if(url)link(bio,words(data.name),url);
+
   const education=section("education");
   for(const entry of data.education) {
     const row=add(education,"div","","study");
@@ -105,12 +113,34 @@ function home() {
     const list=add(interests,"ul");
     for(const text of data.interests)add(list,"li",words(text));
   }
-  const contact=section("contact");
-  if(data.email) {
-    const line=add(contact,"div",t("邮箱：","Email: "));
-    add(line,"a",data.email).href="mailto:"+data.email;
+  const summary=$("#summary");
+  summary.textContent=words(data.summary);
+  summary.hidden=!summary.textContent;
+  const contact=$("#contact");
+  contact.replaceChildren();
+  if(url) {
+    link(contact,new URL(url).pathname.slice(1) || "GitHub",url);
+    contact.lastChild.prepend(icon("github"));
+    hint(contact.lastChild,"GitHub · "+contact.lastChild.textContent);
   }
-  if(url)link(add(contact,"div",t("GitHub：","GitHub: ")),new URL(url).pathname.slice(1) || "GitHub",url);
+  if(data.email) {
+    const email=add(contact,"a",data.email);
+    email.href="mailto:"+data.email;
+    email.prepend(icon("mail"));
+  }
+}
+function thoughts() {
+  const page=$("#view-thoughts");
+  page.replaceChildren();
+  for(const item of data.thoughts) {
+    const entry=add(page,"article");
+    if(item.date)add(entry,"time",item.date);
+    const h=add(entry,"h2");
+    if(safeURL(item.url))link(h,words(item.title),safeURL(item.url));
+    else h.textContent=words(item.title);
+    if(words(item.text))add(entry,"p",words(item.text));
+  }
+  if(!page.childElementCount)add(page,"p",t("暂无随笔","No essays yet"),"empty");
 }
 function projects() {
   const box=$("#view-projects");
@@ -223,24 +253,24 @@ function render() {
   $("#links").replaceChildren();
   const isHome=route==="home";
   for(const key of Object.keys(names))$("#view-"+key).hidden=key!==route;
-  const menus=isHome?{...sections,projects:names.projects,notes:names.notes,math:names.math}:names;
+  const menus=names;
   for(const [key,labels] of Object.entries(menus)) {
     const a=add($("#links"),"a",t(...labels));
     a.href="#"+key;
+    a.prepend(icon(key));
     if(key===route)a.setAttribute("aria-current","page");
   }
   const person=words(data.name);
-  const h1=$("h1");
-  h1.textContent=isHome?t(person+" 的主页","Homepage of "+person):t(...names[route]);
+  $("#brand span").textContent=person;
+  hint($("#brand"),person+" · "+t(...names.home));
+  $("#title").textContent=isHome?person:t(...names[route]);
   root.dataset.page=route;
-  document.title=h1.textContent;
-  $("#back").hidden=isHome;
-  $("#back").textContent=t("← 返回主页","← Back to homepage");
+  document.title=isHome?person:t(...names[route])+" · "+person;
   hint($("#links"),t("主导航","Navigation"));
-  $("#language").textContent=t("EN","中文");
+  $("#language").replaceChildren(icon("globe"),t("EN","中文"));
   hint($("#language"),t("Switch to English","切换到中文"));
   hint($("#appearance"),t("阅读设置","Reading settings"));
-  settings();home();projects();notes();math();
+  settings();home();projects();thoughts();notes();math();
 }
 $("#theme").onclick=()=>{pref.theme=pref.theme==="dark"?"light":"dark";apply()};
 $("#language").onclick=()=>{pref.lang=t("en","zh");render()};
@@ -249,6 +279,12 @@ $("#reset").onclick=()=>{
   for(const k of ["size","font","accent","width"])pref[k]=defaults[k];
   apply();settings();
 };
+document.addEventListener("click",event=>{
+  const anchor=event.target.closest('a[href^="#"]');
+  if(anchor && anchor.hash===location.hash && Object.hasOwn(names,location.hash.slice(1))) {
+    window.scrollTo(0,0);
+  }
+});
 function navigate() {
   render();
   const key=location.hash.slice(1);
