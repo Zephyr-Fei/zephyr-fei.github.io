@@ -97,7 +97,24 @@ function home() {
   }
   const bio=section("about");
   const url=safeURL(data.github,true);
-  if(words(data.bio))add(bio,"p",words(data.bio));
+  const university=data.education[0];
+  const schoolName=words(university?.school);
+  const schoolURL=safeURL(words(university?.url));
+  const paragraphs=words(data.bio).trim().split(/\n\s*\n/).filter(Boolean);
+  paragraphs.forEach((text,index)=>{
+    const p=add(bio,"p");
+    if(index===0 && schoolName && schoolURL && text.includes(schoolName)) {
+      const at=text.indexOf(schoolName);
+      p.append(text.slice(0,at));
+      const a=add(p,"a",schoolName);
+      a.href=schoolURL;
+      a.target="_blank";
+      a.rel="noopener noreferrer";
+      p.append(text.slice(at+schoolName.length));
+    } else {
+      p.textContent=text;
+    }
+  });
 
   const education=section("education");
   for(const entry of data.education) {
