@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homepage of Zephyr</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <script defer src="content.js"></script>
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <div class="bar">
+      <a id="back" href="#home" hidden></a>
+      <div class="tools">
+        <button type="button" id="language"></button>
+        <button type="button" id="theme"></button>
+        <button type="button" id="appearance" aria-haspopup="dialog" aria-controls="settings">Aa</button>
+      </div>
+    </div>
+    <h1>Homepage of Zephyr</h1>
+    <nav id="links"></nav>
+  </header>
+  <main>
+    <div class="wrap" id="pages">
+      <div id="view-home"></div>
+      <div id="view-notes" hidden>
+        <div class="row">
+          <h2 id="library"></h2>
+          <button type="button" class="action" id="choose"></button>
+          <input type="file" accept=".pdf,application/pdf" id="file" hidden>
+        </div>
+        <div id="catalog"></div>
+        <p id="problem" role="alert"></p>
+        <section id="reader" hidden>
+          <div class="row">
+            <h3 id="filename"></h3>
+            <div class="actions">
+              <a id="external" target="_blank" rel="noopener noreferrer"></a>
+              <button id="dismiss" type="button"></button>
+            </div>
+          </div>
+          <iframe id="pdf"></iframe>
+        </section>
+      </div>
+      <div id="view-math" hidden>
+        <div class="row">
+          <h2><label for="source">LaTeX</label></h2>
+          <button type="button" id="clear"></button>
+        </div>
+        <div id="presets"></div>
+        <textarea rows="4" id="source" autocapitalize="off" autocomplete="off" spellcheck="false" dir="ltr"></textarea>
+        <h2 id="display"></h2>
+        <div id="result" role="status"></div>
+      </div>
+      <div id="view-projects" hidden></div>
+    </div>
+  </main>
+  <dialog id="settings" aria-labelledby="styling">
+    <form method="dialog">
+      <div class="row"><h2 id="styling"></h2><button id="done" autofocus>×</button></div>
+      <div id="preferences"></div>
+      <button id="reset" type="button"></button>
+    </form>
+  </dialog>
+  <noscript>请启用 JavaScript。 Please enable JavaScript.</noscript>
+</body>
+</html>
+
