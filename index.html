@@ -4,20 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Frei</title>
-  <link rel="preload" as="image" href="assets/azure-dragon.webp" fetchpriority="high">
+  <script>
+    // Set the stored theme before first paint, including on a slow connection.
+    let initialTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try { initialTheme = JSON.parse(localStorage.getItem("frei-v1"))?.theme || initialTheme; } catch {}
+    document.documentElement.dataset.theme = initialTheme;
+    if ((!location.hash || location.hash === "#home") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("arriving");
+      window.introTimeout = setTimeout(() => document.documentElement.classList.remove("arriving"), 4200);
+    }
+  </script>
+  <link rel="preload" as="image" href="assets/guardians.webp" fetchpriority="high">
   <link rel="icon" href="assets/mark.svg?v=ecnu1">
-  <link rel="stylesheet" href="assets/site.css?v=sky1">
-  <script defer src="content.js?v=sky1"></script>
-  <script defer src="assets/site.js?v=sky1"></script>
-  <script defer src="assets/sky.js?v=sky1"></script>
+  <link rel="stylesheet" href="assets/site.css?v=hopf1">
+  <script defer src="content.js?v=hopf1"></script>
+  <script defer src="assets/site.js?v=hopf1"></script>
+  <script defer src="assets/hopf.js?v=hopf1"></script>
 </head>
 <body>
   <div id="sky" aria-hidden="true">
-    <div id="scroll-painting">
-      <img class="dragon" src="assets/azure-dragon.webp" fetchpriority="high" alt="">
-      <div class="tail"></div>
-      <svg class="waves" viewBox="0 0 1586 992" preserveAspectRatio="none" focusable="false"></svg>
-    </div>
+    <svg class="orbits" viewBox="0 0 360 252"></svg>
+    <div class="eigen math">𝐴𝑣 = λ𝑣</div>
+    <div class="bundle math">S¹ &nbsp;↪&nbsp; S³ &nbsp;⟶&nbsp; ℂP¹</div>
+    <div class="integral math">∮<sub>γ</sub> 𝑓(𝑧) d𝑧 = 2π𝑖 ∑ Res 𝑓</div>
+    <svg class="saddle" viewBox="0 0 300 262"></svg>
+    <div class="gauss math">𝐾 = κ₁ κ₂</div>
+    <svg class="rose" viewBox="0 0 300 200"></svg>
+    <div class="phoenix"></div>
+    <div class="dragon"></div>
+  </div>
+  <div id="intro" aria-hidden="true">
+    <canvas></canvas>
+    <div class="notation math"><span>𝑒<sup>𝑖θ</sup> ∈ U(1)</span><span>π ∶ S³ ⟶ ℂP¹</span></div>
+    <div id="welcome"></div>
   </div>
   <div class="layout">
     <header class="rail">
@@ -75,4 +94,3 @@
   <noscript>请启用 JavaScript。 Please enable JavaScript.</noscript>
 </body>
 </html>
-

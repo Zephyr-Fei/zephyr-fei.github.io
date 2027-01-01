@@ -3,7 +3,7 @@ const $ = selector => document.querySelector(selector);
 const root = document.documentElement;
 const data = window.PROFILE;
 const defaults = {lang:"en", theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",
-  font:"sans", size:"16", accent:"blue", width:"normal"};
+  font:"auto", size:"16", accent:"blue", width:"normal"};
 const pref = {...defaults};
 try { Object.assign(pref, JSON.parse(localStorage.getItem("frei-v1"))); } catch {}
 const t = (zh,en) => pref.lang==="zh"?zh:en;
@@ -72,7 +72,7 @@ function settings() {
   const box=$("#preferences");
   box.replaceChildren();
   const choices=[
-    ["font",t("正文字体","Typeface"),{sans:t("黑体","Sans serif"),serif:t("宋体","Serif"),kai:t("楷体","Kai") }],
+    ["font",t("正文字体","Typeface"),{auto:t("默认","Default"),sans:t("黑体","Sans serif"),serif:t("宋体","Serif"),kai:t("楷体","Kai") }],
     ["size",t("字号","Size"),{14:"14 px",16:"16 px",18:"18 px",20:"20 px"}],
     ["accent",t("主题色","Accent"),{blue:t("蓝","Blue"),jade:t("青","Teal"),violet:t("紫","Violet"),slate:t("灰","Slate")}],
     ["width",t("版心宽度","Page width"),{slim:t("窄","Narrow"),normal:t("标准","Standard"),wide:t("宽","Wide")}]
