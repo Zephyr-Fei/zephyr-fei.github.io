@@ -5,7 +5,7 @@ const data = window.PROFILE;
 const defaults = {lang:"en", theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",
   font:"sans", size:"16", accent:"blue", width:"normal"};
 const pref = {...defaults};
-try { Object.assign(pref, JSON.parse(localStorage.getItem("zephyr-v2"))); } catch {}
+try { Object.assign(pref, JSON.parse(localStorage.getItem("frei-v1"))); } catch {}
 const t = (zh,en) => pref.lang==="zh"?zh:en;
 const words = field => typeof field==="string"?field:(field?.[pref.lang] || field?.zh || field?.en || "");
 const names = {home:["首页","Home"],projects:["小作品","Mini projects"],notes:["数学笔记","Notes"],math:["公式演示","Math demo"]};
@@ -54,7 +54,7 @@ function apply() {
   root.lang=t("zh-CN","en");
   for(const k of ["theme","accent","font","width"])root.dataset[k]=pref[k];
   root.style.setProperty("--base",pref.size+"px");
-  try{localStorage.setItem("zephyr-v2",JSON.stringify(pref))}catch{}
+  try{localStorage.setItem("frei-v1",JSON.stringify(pref))}catch{}
   $("#theme").replaceChildren(icon(pref.theme==="light"?"moon":"sun"));
   hint($("#theme"),pref.theme==="light"?t("切换到深色模式","Dark mode"):t("切换到浅色模式","Light mode"));
 }
@@ -90,15 +90,6 @@ function home() {
   }
   const bio=section("about");
   const url=safeURL(data.github,true);
-  if(url==="https://github.com/fei457303-ctrl") {
-    const qr=add(bio,"a","","qr");
-    qr.href=url;
-    qr.target="_blank";
-    qr.rel="noopener noreferrer";
-    const img=add(qr,"img");
-    img.src="assets/github.png";
-    img.alt=t("Zephyr 的 GitHub 主页二维码","QR code for Zephyr on GitHub");
-  }
   if(words(data.bio))add(bio,"p",words(data.bio));
   else if(url)link(bio,words(data.name),url);
   const education=section("education");
@@ -241,6 +232,7 @@ function render() {
   const person=words(data.name);
   const h1=$("h1");
   h1.textContent=isHome?t(person+" 的主页","Homepage of "+person):t(...names[route]);
+  $("#motto").hidden=!isHome;
   root.dataset.page=route;
   document.title=h1.textContent;
   $("#back").hidden=isHome;

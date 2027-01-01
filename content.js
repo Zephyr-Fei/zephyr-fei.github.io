@@ -1,7 +1,7 @@
 // 主页资料。保留空字符串或空数组即不显示内容。中英文字段可分别填写。
 // 多个条目之间用英文逗号隔开。将下面注释中的结构复制到对应的方括号中即可。
 window.PROFILE = {
-  name: {zh: "Zephyr", en: "Zephyr"},
+  name: {zh: "Frei", en: "Frei"},
   bio: {zh: "", en: ""},
   education: [
     // {period: "", school: {zh: "", en: ""}, degree: {zh: "", en: ""}}

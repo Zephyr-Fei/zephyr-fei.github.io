@@ -49,6 +49,8 @@ header{padding-bottom:20px;font-family:var(--sans)}
 #back{font-size:.9rem}
 h1{line-height:1.75;font:700 1.9rem/1.75 var(--sans);letter-spacing:.02em;margin:20px 0 18px}
 html[lang=en][data-page=home] h1{font-variant:small-caps}
+[data-page=home] h1{margin-bottom:0}
+#motto{font:1.1rem/1.8 KaiTi,STKaiti,"Kaiti SC","Songti SC",serif;letter-spacing:.09em;color:var(--ink);margin:3px 0 18px}
 nav{gap:4px 18px;flex-wrap:wrap}
 nav a{color:var(--muted);padding-block:2px;font-size:.92rem}
 nav a:hover,nav [aria-current]{color:var(--ink);text-decoration:none}
@@ -58,10 +60,6 @@ nav [aria-current]{font-weight:bold}
 h2{font:700 1.25rem/1.75 var(--sans);letter-spacing:0}
 #view-home h2,#display{margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .body{display:flow-root;min-height:1.75em}
-.qr{display:block;float:right;width:168px;margin:.3em 0 1em 2em;border:1px solid var(--line)}
-.qr img{display:block;width:100%;height:auto}
-.qr:hover{border-color:var(--ink)}
-[data-theme=dark] .qr img{filter:brightness(.87)}
 .body ul{padding-left:1.4em}
 .study{display:flex;align-items:baseline;gap:1em;margin-bottom:.6em}
 .study small{flex:0 0 7.5em}
@@ -94,7 +92,6 @@ dialog::backdrop{background:#0b1b333d}
 #preferences label{display:flex;align-items:center;justify-content:space-between;padding:.55rem 0;gap:.8rem}
 select{width:49%}
 @media(max-width:600px){
-  .qr{width:116px;margin-left:1.2em}
   .study{display:block}
   .tools button{height:32px}
   .bar{gap:4px;flex-wrap:wrap}
@@ -103,7 +100,6 @@ select{width:49%}
 }
 @media(max-width:480px){
   #about .body{display:flex;flex-direction:column;align-items:start;gap:.75rem}
-  .qr{margin:0 auto;order:1;float:none;width:140px}
   #view-home section{padding-top:26px}
 }
 
