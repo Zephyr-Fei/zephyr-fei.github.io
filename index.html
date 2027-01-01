@@ -11,15 +11,15 @@
     document.documentElement.dataset.theme = initialTheme;
     if ((!location.hash || location.hash === "#home") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("arriving");
-      window.introTimeout = setTimeout(() => document.documentElement.classList.remove("arriving"), 4200);
+      window.introTimeout = setTimeout(() => document.documentElement.classList.remove("arriving"), 5400);
     }
   </script>
   <link rel="preload" as="image" href="assets/guardians.webp" fetchpriority="high">
   <link rel="icon" href="assets/mark.svg?v=ecnu1">
-  <link rel="stylesheet" href="assets/site.css?v=hopf1">
-  <script defer src="content.js?v=hopf1"></script>
-  <script defer src="assets/site.js?v=hopf1"></script>
-  <script defer src="assets/hopf.js?v=hopf1"></script>
+  <link rel="stylesheet" href="assets/site.css?v=hopf2">
+  <script defer src="content.js?v=hopf2"></script>
+  <script defer src="assets/site.js?v=hopf2"></script>
+  <script defer src="assets/hopf.js?v=hopf2"></script>
 </head>
 <body>
   <div id="sky" aria-hidden="true">
@@ -27,6 +27,10 @@
     <div class="eigen math">𝐴𝑣 = λ𝑣</div>
     <div class="bundle math">S¹ &nbsp;↪&nbsp; S³ &nbsp;⟶&nbsp; ℂP¹</div>
     <div class="integral math">∮<sub>γ</sub> 𝑓(𝑧) d𝑧 = 2π𝑖 ∑ Res 𝑓</div>
+    <div class="quotient math">SU(2) / U(1) ≅ S²</div>
+    <div class="bracket math">[𝑋, 𝑌] = 𝑋𝑌 − 𝑌𝑋</div>
+    <div class="stokes math">∫<sub>∂𝑀</sub> ω = ∫<sub>𝑀</sub> dω</div>
+    <div class="polar math">𝑟 = 𝑎 cos(5θ)</div>
     <svg class="saddle" viewBox="0 0 300 262"></svg>
     <div class="gauss math">𝐾 = κ₁ κ₂</div>
     <svg class="rose" viewBox="0 0 300 200"></svg>

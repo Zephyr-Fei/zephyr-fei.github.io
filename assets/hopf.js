@@ -72,7 +72,11 @@
   }
   if (!root.classList.contains("arriving") || reduced.matches) return finish();
   clearTimeout(window.introTimeout);
-  window.introTimeout = setTimeout(finish, 3150);
+  // Keep the drawing and the reading pause on separate clocks (seconds).
+  const drawingScale = 1.10;
+  const greetingIn = 2.25, greetingReady = 2.55;
+  const fadeOut = greetingReady + 1.25, end = fadeOut + .4;
+  window.introTimeout = setTimeout(finish, end * 1000 + 450);
   const ctx = canvas.getContext("2d");
   if (!ctx) return finish();
   intro.addEventListener("click", finish);
@@ -162,14 +166,15 @@
   function frame(now) {
     if (done) return;
     start ??= now;
-    const t = (now-start)/1000;
-    if (t >= 2.9) return finish();
+    const elapsed = (now-start)/1000;
+    if (elapsed >= end) return finish();
+    const t = elapsed / drawingScale;
     if (t <= 2.21) render(t);
     canvas.style.opacity = 1-ease(t,1.89,2.21);
     labels[0].style.opacity = ease(t,0,.13)*(1-ease(t,.49,.65));
     labels[1].style.opacity = ease(t,.65,.84)*(1-ease(t,1.82,2.05));
-    welcome.style.opacity = ease(t,2.04,2.25);
-    intro.style.opacity = 1-ease(t,2.61,2.9);
+    welcome.style.opacity = ease(elapsed,greetingIn,greetingReady);
+    intro.style.opacity = 1-ease(elapsed,fadeOut,end);
     raf = requestAnimationFrame(frame);
   }
   raf = requestAnimationFrame(frame);

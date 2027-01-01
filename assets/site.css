@@ -240,6 +240,30 @@ select{width:49%}
   #sky .integral{display:none}
 }
 
+/* Keep formulas near the margins and soften those under scrolling text. */
+#sky .quotient{left:41%;top:3.2%;transform:rotate(-3deg);opacity:.28}
+#sky .bracket{right:2.5%;top:29%;transform:rotate(4deg);font-size:clamp(14px,1.23vw,22px);opacity:.32}
+#sky .stokes{left:32%;bottom:5.2%;transform:rotate(4deg);opacity:.24}
+#sky .polar{right:34%;bottom:8%;transform:rotate(-5deg);opacity:.28}
+@media(max-height:810px), (max-width:1279px){
+  #sky :is(.stokes,.polar){opacity:.12}
+}
+@media(min-width:776px) and (max-width:990px){
+  #sky .bracket{right:1%;font-size:12px}
+}
+@media(min-width:776px) and (min-aspect-ratio:7/4){
+  #sky .bracket{top:32%;right:2%;font-size:clamp(12px,1.1vw,20px)}
+}
+@media(max-width:775px){
+  #sky .quotient{left:46%;top:107px;font-size:clamp(12px,3.4vw,16px);opacity:.33}
+  #sky .stokes{left:auto;right:6%;top:64%;bottom:auto;opacity:.11}
+  #sky .bracket,#sky .polar{display:none}
+}
+@media(max-height:539px) and (max-width:775px){
+  #sky .quotient{display:none}
+  #sky .stokes{top:61%}
+}
+
 /* The greeting leaves with its canvas. The rest of the site has no running effects. */
 #intro{display:none}
 .arriving #intro{
