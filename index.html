@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Frei</title>
+  <title>Zephyr</title>
   <script>
     // Set the stored theme before first paint, including on a slow connection.
     let initialTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    try { initialTheme = JSON.parse(localStorage.getItem("frei-v1"))?.theme || initialTheme; } catch {}
+    try { initialTheme = JSON.parse(localStorage.getItem("zephyr-v1"))?.theme || initialTheme; } catch {}
     document.documentElement.dataset.theme = initialTheme;
     if ((!location.hash || location.hash === "#home") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("arriving");
@@ -15,11 +15,11 @@
     }
   </script>
   <link rel="preload" as="image" href="assets/guardians.webp" fetchpriority="high">
-  <link rel="icon" href="assets/mark.svg?v=ecnu1">
-  <link rel="stylesheet" href="assets/site.css?v=hopf2a">
-  <script defer src="content.js?v=hopf2"></script>
-  <script defer src="assets/site.js?v=hopf2"></script>
-  <script defer src="assets/hopf.js?v=hopf2"></script>
+  <link rel="icon" href="assets/mark.svg?v=zephyr1">
+  <link rel="stylesheet" href="assets/site.css?v=zephyr1">
+  <script defer src="content.js?v=zephyr1"></script>
+  <script defer src="assets/site.js?v=zephyr1"></script>
+  <script defer src="assets/hopf.js?v=zephyr1"></script>
 </head>
 <body>
   <div id="sky" aria-hidden="true">
@@ -46,10 +46,10 @@
     <header class="rail">
       <div class="identity">
         <a href="#home" id="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 76 72" fill="currentColor">
-  <path d="M3 69Q14 55 20 32C22 23 27 16 39 13C55 9 64 5 73 1Q63 15 35 22Q28 24 26 30L23 39C30 34 39 35 50 29Q44 39 22 43C17 57 10 65 3 69Z"/>
-  <path d="M29 31C36 21 50 25 65 15C57 27 43 24 29 31ZM18 33C18 22 11 18 1 15Q18 15 22 22Z"/>
+  <path d="M5 22C13 9 24 8 39 10C52 12 62 9 73 3C61 19 38 35 19 54C35 49 49 64 71 44C62 62 50 66 34 63C20 60 13 59 2 67C13 47 38 31 52 18C34 22 23 11 5 22Z"/>
+  <path d="M7 30C16 20 27 21 39 23C27 28 20 24 7 30ZM32 49C45 39 54 50 73 32C60 52 46 45 32 49Z"/>
 </svg>
-<span>Frei</span></a>
+<span>Zephyr</span></a>
         <p id="summary" hidden></p>
         <div id="contact"></div>
       </div>

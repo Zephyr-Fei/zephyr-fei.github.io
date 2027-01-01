@@ -5,7 +5,7 @@ const data = window.PROFILE;
 const defaults = {lang:"en", theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",
   font:"auto", size:"16", accent:"blue", width:"normal"};
 const pref = {...defaults};
-try { Object.assign(pref, JSON.parse(localStorage.getItem("frei-v1"))); } catch {}
+try { Object.assign(pref, JSON.parse(localStorage.getItem("zephyr-v1"))); } catch {}
 const t = (zh,en) => pref.lang==="zh"?zh:en;
 const words = field => typeof field==="string"?field:(field?.[pref.lang] || field?.zh || field?.en || "");
 const names = {home:["首页","Home"],notes:["笔记","Notes"],projects:["作品","Projects"],thoughts:["随笔","Thoughts"]};
@@ -61,7 +61,7 @@ function apply() {
   root.lang=t("zh-CN","en");
   for(const k of ["theme","accent","font","width"])root.dataset[k]=pref[k];
   root.style.setProperty("--base",pref.size+"px");
-  try{localStorage.setItem("frei-v1",JSON.stringify(pref))}catch{}
+  try{localStorage.setItem("zephyr-v1",JSON.stringify(pref))}catch{}
   $("#theme").replaceChildren(icon(pref.theme==="light"?"moon":"sun"));
   hint($("#theme"),pref.theme==="light"?t("切换到深色模式","Dark mode"):t("切换到浅色模式","Light mode"));
 }

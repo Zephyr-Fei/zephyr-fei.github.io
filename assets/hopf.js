@@ -85,7 +85,7 @@
   window.addEventListener("hashchange", finish);
   reduced.addEventListener("change", finish);
   const dark = root.dataset.theme === "dark";
-  welcome.textContent = root.lang === "zh-CN" ? "欢迎来到 Frei 的个人空间～" : "Welcome to Frei’s little corner of the world.";
+  welcome.textContent = root.lang === "zh-CN" ? "欢迎来到 Zephyr 的个人空间～" : "Welcome to Zephyr’s little corner of the world.";
   const order = [0,9,18,10,1,8,17,11,2,7,16,12,3,6,15,13,4,5,14];
   const levels = 28;
   const pixels = Math.ceil(canvas.clientWidth * Math.min(2.5, Math.max(1.5, devicePixelRatio)));
