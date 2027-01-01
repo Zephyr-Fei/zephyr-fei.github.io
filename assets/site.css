@@ -30,7 +30,7 @@ h2{font-size:1.3rem;font-weight:600;letter-spacing:.025em}
 :lang(en) h2{letter-spacing:0}
 h3{font-size:1rem}
 p{white-space:pre-line}
-button,select,textarea{font:inherit;color:inherit}
+button,select{font:inherit;color:inherit}
 button,a{touch-action:manipulation}
 a,button{color:var(--ink);text-decoration:none;cursor:pointer}
 button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:none;padding:0;border:0}
@@ -92,17 +92,20 @@ nav a:hover{text-decoration:none;color:var(--ink)}
 .body{display:flow-root;margin-top:1.1rem;line-height:1.9}
 .body:empty::before{content:"";display:block;width:1.4rem;height:1px;background:var(--mist);margin:1em 0}
 .body ul{padding-left:1.2em}
-.study{display:flex;align-items:baseline;gap:1em;margin-bottom:.6em}
-.study small{flex:0 0 7.5em}
+.study{display:flex;align-items:baseline;gap:1.75em}
+.study small{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.study strong{font-weight:600}
+.study p{margin-top:.1em;font-size:.96rem}
+.study+.study{margin-top:1.25rem}
+@media(max-width:960px){.study{display:block}}
 small,time{color:var(--muted);font-size:.92rem}
 #view-thoughts article{border-top:1px solid var(--line);padding-block:1.4rem}
 #view-thoughts time{display:block;margin-bottom:.5rem}
 #view-thoughts p{margin:1rem 0;line-height:1.95}
-#display{padding-bottom:.65rem;border-bottom:1px solid var(--line)}
 html[lang=zh-CN] #profile h2{font-size:1.52rem;letter-spacing:.06em;font-weight:600}
 html[lang=zh-CN] #title{font-size:2.35rem;letter-spacing:.04em}
 .row{justify-content:space-between;gap:.8rem;flex-wrap:wrap}
-.actions,#presets{gap:1.3rem;display:flex;flex-wrap:wrap}
+.actions{gap:1.3rem;display:flex;flex-wrap:wrap}
 .action{border:1px solid var(--line);border-radius:6px;padding:.36rem .92rem;font-size:.94rem}
 .entry,.collection article{border-top:1px solid var(--line);padding-block:1.3rem}
 .entry{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
@@ -111,13 +114,8 @@ html[lang=zh-CN] #title{font-size:2.35rem;letter-spacing:.04em}
 #view-projects .empty{border:0}
 #reader{scroll-margin-top:1rem;margin-top:1.4rem}
 #pdf{background:var(--wash);width:100%;height:80vh;border:1px solid var(--line);margin-top:1rem}
-#problem,.error{color:var(--ink)}
-textarea,select{border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:.55rem}
-textarea{display:block;color:var(--fg);width:100%;resize:vertical;margin:1.1rem 0 2.1rem;padding:1rem;font:1rem/1.6 Consolas,monospace}
-textarea::placeholder{color:var(--muted)}
-#result{border-top:1px solid var(--line);margin-top:.9rem;min-height:8rem;overflow-x:auto;padding:1rem 0}
-.katex-display{width:max-content;min-width:100%}
-#presets:not(:empty){margin-top:1rem}
+#problem{color:var(--ink)}
+select{border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:.55rem}
 .collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2rem}
 article img{display:block;inline-size:100%;aspect-ratio:16/9;object-fit:contain;margin-bottom:1.1rem}
 article p{margin:.75rem 0}
@@ -151,7 +149,6 @@ select{width:49%}
   #flight{margin:0 -5% 1.8rem}
   #profile h2{font-size:1.75rem}
   #profile section+section{margin-top:2rem}
-  .study{display:block}
   .row{gap:.55rem}
 }
 @media(max-width:520px){
