@@ -10,7 +10,7 @@ window.PROFILE = {
     // {zh: "", en: ""}
   ],
   email: "",
-  github: "https://github.com/fei457303-ctrl", // 完整 GitHub 主页或仓库网址
+  github: "https://github.com/19Frei", // 完整 GitHub 主页或仓库网址
   notes: [
     // {title: {zh: "", en: ""}, pdf: "", date: ""}
   ],
