@@ -9,7 +9,7 @@ try { Object.assign(pref, JSON.parse(localStorage.getItem("frei-v1"))); } catch 
 const t = (zh,en) => pref.lang==="zh"?zh:en;
 const words = field => typeof field==="string"?field:(field?.[pref.lang] || field?.zh || field?.en || "");
 const names = {home:["首页","Home"],notes:["笔记","Notes"],projects:["作品","Projects"],thoughts:["随笔","Thoughts"]};
-const sections = {about:["关于我","About"],education:["教育经历","Education"],interests:["学习兴趣","Interests"]};
+const sections = {about:["关于我","About"],education:["教育经历","Education"]};
 const icons = {
   home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',
   notes:'<path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14Z"/>',
@@ -126,11 +126,6 @@ function home() {
     if(site)link(school,words(entry.school),site);
     else school.textContent=words(entry.school);
     add(detail,"p",words(entry.degree));
-  }
-  const interests=section("interests");
-  if(data.interests.length) {
-    const list=add(interests,"ul");
-    for(const text of data.interests)add(list,"li",words(text));
   }
   const summary=$("#summary");
   summary.textContent=words(data.summary);
@@ -271,14 +266,18 @@ $("#reset").onclick=()=>{
 document.addEventListener("click",event=>{
   const anchor=event.target.closest('a[href^="#"]');
   if(anchor && anchor.hash===location.hash && Object.hasOwn(names,location.hash.slice(1))) {
-    window.scrollTo(0,0);
+    scrollHome();
   }
 });
+function scrollHome() {
+  window.scrollTo(0,0);
+  $("#pages").scrollTo(0,0);
+}
 function navigate() {
   render();
   const key=location.hash.slice(1);
   if(Object.hasOwn(sections,key))document.getElementById(key).scrollIntoView();
-  else window.scrollTo(0,0);
+  else scrollHome();
 }
 window.addEventListener("hashchange",navigate);
 navigate();

@@ -31,9 +31,6 @@ Years from now, I hope to find between these lines some trace of the wonder and 
       degree: {zh: "数学与应用数学（本科）", en: "Mathematics and Applied Mathematics (Undergraduate)"}
     }
   ],
-  interests: [
-    // {zh: "", en: ""}
-  ],
   email: "",
   github: "https://github.com/19Frei", // 完整 GitHub 主页或仓库网址
   notes: [

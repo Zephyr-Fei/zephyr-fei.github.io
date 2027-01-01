@@ -4,13 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Frei</title>
+  <link rel="preload" as="image" href="assets/azure-dragon.webp" fetchpriority="high">
   <link rel="icon" href="assets/mark.svg?v=ecnu1">
-  <link rel="stylesheet" href="assets/site.css?v=bio1">
-  <script defer src="content.js?v=bio2"></script>
-  <script defer src="assets/site.js?v=bio1"></script>
-  <script defer src="assets/flight.js?v=ecnu1"></script>
+  <link rel="stylesheet" href="assets/site.css?v=sky1">
+  <script defer src="content.js?v=sky1"></script>
+  <script defer src="assets/site.js?v=sky1"></script>
+  <script defer src="assets/sky.js?v=sky1"></script>
 </head>
 <body>
+  <div id="sky" aria-hidden="true">
+    <div id="scroll-painting">
+      <img class="dragon" src="assets/azure-dragon.webp" fetchpriority="high" alt="">
+      <div class="tail"></div>
+      <svg class="waves" viewBox="0 0 1586 992" preserveAspectRatio="none" focusable="false"></svg>
+    </div>
+  </div>
   <div class="layout">
     <header class="rail">
       <div class="identity">
@@ -32,7 +40,6 @@
     <main id="pages">
       <h1 id="title"></h1>
       <div id="view-home">
-        <div id="flight" aria-hidden="true"></div>
         <div id="profile"></div>
       </div>
       <div id="view-thoughts" hidden></div>
