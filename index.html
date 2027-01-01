@@ -16,9 +16,9 @@
   </script>
   <link rel="preload" as="image" href="assets/guardians.webp" fetchpriority="high">
   <link rel="icon" href="assets/mark.svg?v=zephyr1">
-  <link rel="stylesheet" href="assets/site.css?v=zephyr1">
-  <script defer src="content.js?v=zephyr1"></script>
-  <script defer src="assets/site.js?v=zephyr1"></script>
+  <link rel="stylesheet" href="assets/site.css?v=notes1">
+  <script defer src="content.js?v=notes1"></script>
+  <script defer src="assets/site.js?v=notes1"></script>
   <script defer src="assets/hopf.js?v=zephyr1"></script>
 </head>
 <body>
@@ -61,17 +61,17 @@
       </div>
     </header>
     <main id="pages">
-      <h1 id="title"></h1>
+      <div class="library-head">
+        <h1 id="title"></h1>
+        <button type="button" id="choose" hidden></button>
+        <input type="file" accept=".pdf,application/pdf" id="file" hidden>
+      </div>
       <div id="view-home">
         <div id="profile"></div>
       </div>
       <div id="view-thoughts" hidden></div>
       <div id="view-notes" hidden>
-        <div class="row">
-          <h2 id="library"></h2>
-          <button type="button" class="action" id="choose"></button>
-          <input type="file" accept=".pdf,application/pdf" id="file" hidden>
-        </div>
+        <div id="subjects" role="group"></div>
         <div id="catalog"></div>
         <p id="problem" role="alert"></p>
         <section id="reader" hidden>
@@ -86,6 +86,7 @@
         </section>
       </div>
       <div id="view-projects" hidden></div>
+      <footer id="updated" hidden></footer>
     </main>
   </div>
   <dialog id="settings" aria-labelledby="styling">

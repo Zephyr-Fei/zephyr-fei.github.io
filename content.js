@@ -33,8 +33,37 @@ Years from now, I hope to find between these lines some trace of the wonder and 
   ],
   email: "",
   github: "https://github.com/Zephyr-Fei", // 完整 GitHub 主页或仓库网址
-  notes: [
-    // {title: {zh: "", en: ""}, pdf: "", date: ""}
+  // 首页近况。每条填写 {zh: "中文内容", en: "English text"}，也可加 url。
+  now: [],
+  // 将笔记放入所属课程的 notes 数组。标题只写章节名，页面自动加上课程与学期。
+  // {title: {zh: "", en: ""}, language: "zh", pdf: "", source: "", status: {zh: "", en: ""}}
+  // pdf 与 source 可填站内相对路径。无 PDF 或源码时不生成相应链接。
+  subjects: [
+    {
+      id: "analysis", name: {zh: "分析", en: "Analysis"},
+      courses: [
+        {title: {zh: "数学分析Ⅰ（H）", en: "Mathematical Analysis I (H)"}, term: "2026-fall", notes: []},
+        {title: {zh: "数学分析Ⅱ（H）", en: "Mathematical Analysis II (H)"}, term: "2027-spring", notes: []}
+      ]
+    },
+    {
+      id: "algebra", name: {zh: "代数", en: "Algebra"},
+      courses: [
+        {title: {zh: "高等代数Ⅰ（H）", en: "Higher Algebra I (H)"}, term: "2026-fall", notes: []},
+        {title: {zh: "高等代数Ⅱ（H）", en: "Higher Algebra II (H)"}, term: "2027-spring", notes: []},
+        {title: {zh: "有限群表示论", en: "Representation Theory of Finite Groups"}, term: "2027-spring", notes: []}
+      ]
+    },
+    {
+      id: "geometry", name: {zh: "几何", en: "Geometry"},
+      courses: [
+        {title: {zh: "现代几何学基础（H）", en: "Foundations of Modern Geometry (H)"}, term: "2027-spring", notes: []}
+      ]
+    },
+    {id: "probability", name: {zh: "概率", en: "Probability"}, courses: []},
+    {id: "applied", name: {zh: "应用", en: "Applied Mathematics"}, courses: []},
+    {id: "cs", name: {zh: "计算机科学", en: "Computer Science"}, courses: []},
+    {id: "quant", name: {zh: "金融量化", en: "Quantitative Finance"}, courses: []}
   ],
   thoughts: [
     // {title: {zh: "", en: ""}, date: "", text: {zh: "", en: ""}, url: ""}

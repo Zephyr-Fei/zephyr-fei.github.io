@@ -9,7 +9,7 @@ try { Object.assign(pref, JSON.parse(localStorage.getItem("zephyr-v1"))); } catc
 const t = (zh,en) => pref.lang==="zh"?zh:en;
 const words = field => typeof field==="string"?field:(field?.[pref.lang] || field?.zh || field?.en || "");
 const names = {home:["首页","Home"],notes:["笔记","Notes"],projects:["作品","Projects"],thoughts:["随笔","Thoughts"]};
-const sections = {about:["关于我","About"],education:["教育经历","Education"]};
+const sections = {about:["关于我","About"],education:["教育经历","Education"],now:["正在做什么","What I’m working on"]};
 const icons = {
   home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',
   notes:'<path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14Z"/>',
@@ -127,6 +127,18 @@ function home() {
     else school.textContent=words(entry.school);
     add(detail,"p",words(entry.degree));
   }
+  const now=section("now");
+  const activities=data.now.filter(item=>words(item).trim());
+  if(!activities.length)add(now,"p",t("暂无动态","No updates yet"),"pending");
+  else {
+    const list=add(now,"ul");
+    for(const activity of activities) {
+      const row=add(list,"li");
+      const url=safeURL(activity.url);
+      if(url)link(row,words(activity),url);
+      else row.textContent=words(activity);
+    }
+  }
   const summary=$("#summary");
   summary.textContent=words(data.summary);
   summary.hidden=!summary.textContent;
@@ -207,28 +219,136 @@ $("#file").onchange=async event=>{
   readPDF({title:file.name},file);
 };
 $("#dismiss").onclick=closePDF;
+const subjectIcons = {
+  analysis:'<path d="M3 20h18M5 3v17M2 16C10 16 9 5 21 5M9 13v7m4-11v11m4-14v14"/>',
+  algebra:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/>',
+  geometry:'<circle cx="12" cy="12" r="9.5"/><path d="M9 3 3.9 17h16.2zM9 3v14"/>',
+  probability:'<path d="M2 20h20M2 17c7 0 6-13 10-13s3 13 10 13M12 9v1m0 3v1m0 3v1"/>',
+  applied:'<path d="M2 12h20M2 12c3-10 7-10 10 0s7 10 10 0M12 2v20"/>',
+  cs:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/>',
+  quant:'<path d="M5 8V4m0 16v-5M3 8h4v7H3zM12 3v3m0 6v5m-2-11h4v6h-4zM19 7v5m0 6v3m-2-9h4v6h-4z"/>'
+};
+Object.assign(icons,subjectIcons,{
+  down:'<path d="m6 9 6 6 6-6"/>',
+  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/>'
+});
+
+let subjectFilter="all";
+function semester(term) {
+  const [year,season]=term.split("-");
+  return season==="fall"?t(year+" 秋季学期","Fall "+year):t(year+" 春季学期","Spring "+year);
+}
+function paper(parent,course,note) {
+  const title=words(note.title).trim();
+  if(!title)return;
+  const pdf=safeURL(note.pdf), source=safeURL(note.source);
+  const article=add(parent,"article","","paper");
+  const fullTitle=words(course.title)+t(" · "," — ")+title;
+  add(article,"h3",fullTitle);
+  const other=t("en","zh");
+  if(note.title[other] && note.title[pref.lang]) {
+    const subtitle=course.title[other]+t(" — "," · ")+note.title[other];
+    add(article,"p",subtitle,"translation").lang=other;
+  }
+  const language={zh:t("中文","Chinese"),en:t("英文","English")}[note.language];
+  const meta=[semester(course.term),language,pdf?"PDF":"",words(note.status)];
+  add(article,"p",meta.filter(Boolean).join("　·　"),"paper-meta");
+  if(pdf || source) {
+    const actions=add(article,"div","","actions");
+    if(pdf) {
+      const read=add(actions,"a",t("在线阅读","Read online"));
+      read.href=pdf;
+      read.append(icon("open"));
+      read.onclick=e=>{
+        if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
+        e.preventDefault();readPDF(note);
+      };
+      const download=add(actions,"a",t("下载 PDF","Download PDF"));
+      download.href=pdf;
+      download.download="";
+      download.append(icon("download"));
+    }
+    if(source)link(actions,t("LaTeX 源码","LaTeX source"),source);
+  }
+}
+function catalog() {
+  const box=$("#catalog");
+  const expanded=new Set(Array.from(box.querySelectorAll("details[open]"),el=>el.dataset.course));
+  box.replaceChildren();
+  for(const subject of data.subjects) {
+    if(subjectFilter!=="all" && subjectFilter!==subject.id)continue;
+    const section=add(box,"section","","subject");
+    const heading=add(section,"h2",words(subject.name));
+    heading.prepend(icon(subject.id));
+    if(!subject.courses.length) {
+      section.classList.add("reserved");
+      add(section,"small",t("暂无课程","No courses yet"));
+    }
+    for(const [i,course] of subject.courses.entries()) {
+      const item=add(section,"details");
+      item.dataset.course=subject.id+"-"+i;
+      item.open=expanded.has(item.dataset.course);
+      const line=add(item,"summary");
+      add(line,"span",words(course.title));
+      add(line,"small",semester(course.term));
+      line.append(icon("down"));
+      const papers=add(item,"div","","papers");
+      for(const note of course.notes)paper(papers,course,note);
+      if(!papers.childElementCount)add(papers,"p",t("暂未发布笔记","No notes published yet"),"pending");
+    }
+  }
+}
 function notes() {
-  $("#library").textContent=t("笔记目录","Library");
   $("#choose").replaceChildren(icon("folder"),t("打开本地 PDF","Open local PDF"));
   $("#external").replaceChildren(t("在新标签页打开","Open in new tab"),icon("open"));
   $("#dismiss").textContent=t("关闭","Close");
   $("#pdf").title=t("PDF 阅读器","PDF reader");
   $("#problem").textContent="";
   if(currentNote)$("#filename").textContent=words(currentNote.title);
-  const box=$("#catalog");
-  box.replaceChildren();
-  for(const note of data.notes) {
-    const url=safeURL(note.pdf);
-    if(!url)continue;
-    const a=add(box,"a",words(note.title),"entry");
-    a.href=url;
-    add(a,"small",note.date || "PDF");
-    a.onclick=e=>{
-      if(e.ctrlKey || e.metaKey || e.shiftKey)return;
-      e.preventDefault();readPDF(note);
+  const filters=$("#subjects");
+  filters.setAttribute("aria-label",t("按学科筛选","Filter by subject"));
+  filters.replaceChildren();
+  for(const subject of [{id:"all",name:t("全部","All")},...data.subjects]) {
+    const button=add(filters,"button",words(subject.name));
+    button.type="button";
+    button.setAttribute("aria-pressed",String(subject.id===subjectFilter));
+    button.setAttribute("aria-controls","catalog");
+    button.onclick=()=>{
+      if(subjectFilter===subject.id)return;
+      subjectFilter=subject.id;
+      closePDF();
+      $("#problem").textContent="";
+      for(const b of filters.children)b.setAttribute("aria-pressed",String(b===button));
+      catalog();
     };
   }
-  if(!box.children.length)add(box,"p",t("暂无笔记","No notes yet"),"empty");
+  catalog();
+}
+
+// Read the deployed site's timestamp, never the visitor's current clock.
+let publishedAt;
+async function loadPublishedAt() {
+  try {
+    let raw;
+    if(location.protocol==="file:")raw=document.lastModified;
+    else {
+      const res=await fetch("index.html",{method:"HEAD"});
+      if(res.ok)raw=res.headers.get("Last-Modified");
+    }
+    if(!raw || !Number.isFinite(Date.parse(raw)))return;
+    publishedAt=new Date(raw);
+    showPublishedAt();
+  } catch {} // No date is better than an invented one when offline.
+}
+function showPublishedAt() {
+  if(!publishedAt)return;
+  const box=$("#updated");
+  const format=new Intl.DateTimeFormat(root.lang,{timeZone:"Asia/Shanghai",dateStyle:"long",timeStyle:"short",hourCycle:"h23"});
+  box.textContent=t("网站更新于 ","Site updated ");
+  const date=add(box,"time",format.format(publishedAt));
+  date.dateTime=publishedAt.toISOString();
+  date.title=publishedAt.toLocaleString(root.lang,{timeZone:"Asia/Shanghai",timeZoneName:"short"});
+  box.hidden=false;
 }
 function render() {
   apply();
@@ -236,6 +356,7 @@ function render() {
   const route=Object.hasOwn(names,hash)?hash:"home";
   $("#links").replaceChildren();
   const isHome=route==="home";
+  $("#choose").hidden=route!=="notes";
   for(const key of Object.keys(names))$("#view-"+key).hidden=key!==route;
   const menus=names;
   for(const [key,labels] of Object.entries(menus)) {
@@ -254,7 +375,7 @@ function render() {
   $("#language").replaceChildren(icon("globe"),t("EN","中文"));
   hint($("#language"),t("Switch to English","切换到中文"));
   hint($("#appearance"),t("阅读设置","Reading settings"));
-  settings();home();projects();thoughts();notes();
+  settings();home();projects();thoughts();notes();showPublishedAt();
 }
 $("#theme").onclick=()=>{pref.theme=pref.theme==="dark"?"light":"dark";apply()};
 $("#language").onclick=()=>{pref.lang=t("en","zh");render()};
@@ -281,3 +402,4 @@ function navigate() {
 }
 window.addEventListener("hashchange",navigate);
 navigate();
+loadPublishedAt();
