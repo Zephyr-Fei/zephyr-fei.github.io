@@ -42,7 +42,9 @@ Years from now, I hope to find between these lines some trace of the wonder and 
     {
       id: "analysis", name: {zh: "分析", en: "Analysis"},
       courses: [
-        {title: {zh: "数学分析Ⅰ（H）", en: "Mathematical Analysis I (H)"}, term: "2026-fall", notes: []},
+        {title: {zh: "数学分析Ⅰ（H）", en: "Mathematical Analysis I (H)"}, term: "2026-fall", notes: [
+          {"title": {"zh": "实数理论 · 五个完备性定理的互证", "en": "Five Equivalent Forms of Completeness of the Real Numbers"}, "language": "zh", "pdf": "notes/mathematical-analysis-i/数分笔记--实数定理的互证.pdf", "status": {"zh": "11 页", "en": "11 pages"}}
+        ]},
         {title: {zh: "数学分析Ⅱ（H）", en: "Mathematical Analysis II (H)"}, term: "2027-spring", notes: []}
       ]
     },
