@@ -16,9 +16,11 @@
   </script>
   <link rel="preload" as="image" href="assets/guardians.webp" fetchpriority="high">
   <link rel="icon" href="assets/mark.svg?v=zephyr1">
-  <link rel="stylesheet" href="assets/site.css?v=compact2">
+  <link rel="stylesheet" href="assets/site.css?v=reading1">
+  <link rel="stylesheet" href="assets/reading.css?v=1">
   <script defer src="content.js?v=library1"></script>
-  <script defer src="assets/site.js?v=compact2"></script>
+  <script defer src="assets/reading.js?v=1"></script>
+  <script defer src="assets/site.js?v=reading1"></script>
   <script defer src="assets/hopf.js?v=zephyr1"></script>
 </head>
 <body>
@@ -78,21 +80,54 @@
         <div id="subjects" role="group"></div>
         <div id="catalog"></div>
         <p id="problem" role="alert"></p>
-        <section id="reader" hidden>
-          <div class="row">
-            <h3 id="filename"></h3>
-            <div class="actions">
-              <a id="external" target="_blank" rel="noopener noreferrer"></a>
-              <button id="dismiss" type="button"></button>
-            </div>
-          </div>
-          <iframe id="pdf"></iframe>
-        </section>
       </div>
       <div id="view-projects" hidden></div>
       <footer id="updated" hidden></footer>
     </main>
   </div>
+  <section id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="filename">
+    <div class="read-head">
+      <button id="dismiss" class="square"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+      <h2 id="filename"></h2>
+      <button id="report" hidden></button>
+      <a id="external" class="square" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L9 15m1-9H4v14h14v-6"/></svg></a>
+      <button id="full" class="square"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+    </div>
+    <div class="read-bar">
+      <button id="toc-toggle" aria-controls="book-index" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM9 5v14M12 10h6m-6 4h4"/></svg><span></span></button>
+      <div class="read-group">
+        <button id="prev" class="square"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <input type="text" inputmode="numeric" autocomplete="off" id="page-no" maxlength="6" value="1">
+        <span id="total">/ –</span>
+        <button id="next" class="square"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="read-group">
+        <button id="minus" class="square"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="fit"></button>
+        <button id="plus" class="square"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+      <div class="meter"><div></div></div>
+    </div>
+    <div class="read-body">
+      <aside id="book-index" hidden><div class="index-heading"><strong></strong><button id="toc-close" class="square">×</button></div><div id="chapters"></div></aside>
+      <button id="toc-shade" hidden tabindex="-1"></button>
+      <div id="sheet">
+        <div id="book-status" role="status"></div>
+        <div id="resume" role="status" hidden></div>
+      </div>
+    </div>
+  </section>
+  <dialog id="correction" aria-labelledby="correction-heading">
+    <div class="row"><h2 id="correction-heading"></h2><button id="cancel-report" class="square">×</button></div>
+    <p id="report-title"></p>
+    <form id="report-form">
+      <label><span id="report-page-label"></span><input type="number" id="report-page" min="1" step="1" inputmode="numeric"></label>
+      <label><span id="report-text-label"></span><textarea id="report-text" required rows="4" maxlength="650"></textarea></label>
+      <p id="report-help"></p>
+      <div class="row"><button id="copy-report" type="button"></button><button id="send-report" type="submit"></button></div>
+      <p id="report-status" role="status"></p>
+    </form>
+  </dialog>
   <dialog id="settings" aria-labelledby="styling">
     <form method="dialog">
       <div class="row"><h2 id="styling"></h2><button id="done" autofocus>×</button></div>

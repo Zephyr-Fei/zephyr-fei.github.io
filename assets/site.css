@@ -115,8 +115,6 @@ html[lang=zh-CN] #title{font-size:2.35rem;letter-spacing:.04em}
 .collection article{border-top:1px solid var(--line);padding-block:1.3rem}
 .empty{color:var(--muted);text-align:center;padding-block:3.6rem;border-top:1px solid var(--line)}
 #view-projects .empty{border:0}
-#reader{scroll-margin-top:1rem;margin-top:1.4rem}
-#pdf{background:var(--wash);width:100%;height:80vh;border:1px solid var(--line);margin-top:1rem}
 #problem{color:var(--ink)}
 select{border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:.55rem}
 .collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2rem}
@@ -326,8 +324,6 @@ select{width:49%}
 .paper .paper-meta{margin:.6rem 0;color:var(--muted);font:.86rem/1.8 var(--sans)}
 .paper .actions{font:.92rem/1.65 var(--sans);gap:.3rem 1.15rem}
 .paper .actions a{white-space:nowrap}
-#reader{padding-top:1rem}
-#reader .actions{font-family:var(--sans);font-size:.94rem}
 @container (max-width:42rem) {
   #subjects{column-gap:1.05rem}
   .subject summary{column-gap:.6rem}

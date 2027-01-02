@@ -185,27 +185,20 @@ function projects() {
   }
   if(!data.projects.length)add(box,"p",t("暂无作品","No projects yet"),"empty");
 }
-let objectURL="", currentNote=null;
 function closePDF() {
-  $("#reader").hidden=true;
-  $("#pdf").removeAttribute("src");
-  $("#external").removeAttribute("href");
-  $("#filename").textContent="";
-  currentNote=null;
-  if(objectURL)URL.revokeObjectURL(objectURL);
-  objectURL="";
+  ZReader.exit();
 }
 function readPDF(note,file) {
-  closePDF();
   $("#problem").textContent="";
-  const url=file?(objectURL=URL.createObjectURL(file)):safeURL(note.pdf);
+  const url=file?URL.createObjectURL(file):safeURL(note.pdf);
   if(!url)return;
-  currentNote=note;
-  $("#filename").textContent=words(note.title);
-  $("#reader").hidden=false;
-  $("#external").href=url;
-  $("#pdf").src=url;
-  $("#reader").scrollIntoView({block:"start"});
+  const course=file?null:data.subjects.flatMap(s=>s.courses).find(c=>c.notes.includes(note));
+  if(location.protocol==="file:"){
+    window.open(url,"_blank","noopener,noreferrer");
+    if(file)setTimeout(()=>URL.revokeObjectURL(url),60000);
+    return;
+  }
+  ZReader.open(note,file,url,course);
 }
 $("#choose").onclick=()=>$("#file").click();
 $("#file").onchange=async event=>{
@@ -270,6 +263,7 @@ function paper(parent,course,note) {
       download.append(icon("download"));
     }
     if(source)link(actions,t("LaTeX 源码","LaTeX source"),source);
+    if(data.email)add(actions,"button",t("反馈勘误","Report an error")).onclick=()=>reportError(course,note);
   }
   if(note.errata?.length){
     add(article,"p",t("勘误　","Errata  ")+note.errata.map(words).join("\n"),"corrections");
@@ -339,11 +333,7 @@ function notes() {
   query.placeholder=t("搜索课程、笔记、学期或知识点","Search courses, notes, terms or topics");
   hint(query,query.placeholder);
   $("#choose").replaceChildren(icon("folder"),t("打开本地 PDF","Open local PDF"));
-  $("#external").replaceChildren(t("在新标签页打开","Open in new tab"),icon("open"));
-  $("#dismiss").textContent=t("关闭","Close");
-  $("#pdf").title=t("PDF 阅读器","PDF reader");
   $("#problem").textContent="";
-  if(currentNote)$("#filename").textContent=words(currentNote.title);
   const filters=$("#subjects");
   filters.setAttribute("aria-label",t("按学科筛选","Filter by subject"));
   filters.replaceChildren();
