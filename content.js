@@ -49,7 +49,11 @@ Years from now, I hope to find between these lines some trace of the wonder and 
     {
       id: "algebra", name: {zh: "代数", en: "Algebra"},
       courses: [
-        {title: {zh: "高等代数Ⅰ（H）", en: "Higher Algebra I (H)"}, term: "2026-fall", notes: []},
+        {title: {zh: "高等代数Ⅰ（H）", en: "Higher Algebra I (H)"}, term: "2026-fall", notes: [
+          {"title": {"zh": "期末模拟题", "en": "Practice Final Exams"}, "language": "zh", "pdf": "notes/higher-algebra-i/高等代数Ⅰ（H）期末模拟题.pdf", "status": {"zh": "16 页", "en": "16 pages"}},
+          {"title": {"zh": "期末模拟题参考答案", "en": "Practice Final Exams — Answer Key"}, "language": "zh", "pdf": "notes/higher-algebra-i/高等代数Ⅰ（H）期末模拟题参考答案.pdf", "status": {"zh": "32 页", "en": "32 pages"}},
+          {"title": {"zh": "期末模拟题命题分析", "en": "Practice Final Exams — Exam Analysis"}, "language": "zh", "pdf": "notes/higher-algebra-i/高等代数Ⅰ（H）期末模拟题命题分析.pdf", "status": {"zh": "24 页", "en": "24 pages"}}
+        ]},
         {title: {zh: "高等代数Ⅱ（H）", en: "Higher Algebra II (H)"}, term: "2027-spring", notes: []},
         {title: {zh: "有限群表示论", en: "Representation Theory of Finite Groups"}, term: "2027-spring", notes: []}
       ]
