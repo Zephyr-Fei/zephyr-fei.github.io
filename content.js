@@ -34,7 +34,7 @@ Years from now, I hope to find between these lines some trace of the wonder and 
   email: "fei457303@gmail.com",
   github: "https://github.com/Zephyr-Fei", // 完整 GitHub 主页或仓库网址
   // 首页近况。每条填写 {zh: "中文内容", en: "English text"}，也可加 url。
-  now: [],
+  now: [{zh: "期末备考与笔记整理", en: "Preparing for finals and organizing my notes"}],
   // 将笔记放入所属课程的 notes 数组。标题只写章节名，页面自动加上课程与学期。
   // {title: {zh: "", en: ""}, language: "zh", pdf: "", source: "", status: {zh: "", en: ""}}
   // pdf 与 source 可填站内相对路径。无 PDF 或源码时不生成相应链接。
