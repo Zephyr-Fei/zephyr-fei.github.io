@@ -31,7 +31,7 @@ Years from now, I hope to find between these lines some trace of the wonder and 
       degree: {zh: "数学与应用数学（本科）", en: "Mathematics and Applied Mathematics (Undergraduate)"}
     }
   ],
-  email: "",
+  email: "fei457303@gmail.com",
   github: "https://github.com/Zephyr-Fei", // 完整 GitHub 主页或仓库网址
   // 首页近况。每条填写 {zh: "中文内容", en: "English text"}，也可加 url。
   now: [],
