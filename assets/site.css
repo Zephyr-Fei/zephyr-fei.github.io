@@ -282,7 +282,9 @@ select{width:49%}
 @media(prefers-reduced-motion:reduce){.arriving #intro{display:none}}
 
 /* A subject index and a list of courses, with the reading room just below. */
-#now .body{margin-top:.95rem}
+#now .body,#contact-me .body{margin-top:.95rem}
+#contact-me a{display:inline-flex;align-items:center;gap:.55rem;max-width:100%;font:1rem/1.6 var(--sans)}
+#contact-me a svg{margin:0;width:1.12rem;height:1.12rem}
 .pending{color:var(--muted);font: .92rem/1.7 var(--sans)}
 #now li::marker{color:var(--ink)}
 #now li+li{margin-top:.45rem}

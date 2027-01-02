@@ -9,7 +9,7 @@ try { Object.assign(pref, JSON.parse(localStorage.getItem("zephyr-v1"))); } catc
 const t = (zh,en) => pref.lang==="zh"?zh:en;
 const words = field => typeof field==="string"?field:(field?.[pref.lang] || field?.zh || field?.en || "");
 const names = {home:["首页","Home"],notes:["笔记","Notes"],projects:["作品","Projects"],thoughts:["随笔","Thoughts"]};
-const sections = {about:["关于我","About"],education:["教育经历","Education"],now:["正在做什么","What I’m working on"]};
+const sections = {about:["关于我","About"],education:["教育经历","Education"],now:["我正在做","What I’m working on"],"contact-me":["联系我","Contact me"]};
 const icons = {
   home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',
   notes:'<path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14Z"/>',
@@ -150,7 +150,7 @@ function home() {
     hint(contact.lastChild,"GitHub · "+contact.lastChild.textContent);
   }
   if(data.email) {
-    const email=add(contact,"a",data.email);
+    const email=add(section("contact-me"),"a",data.email);
     email.href="mailto:"+data.email;
     email.prepend(icon("mail"));
   }
@@ -343,11 +343,11 @@ async function loadPublishedAt() {
 function showPublishedAt() {
   if(!publishedAt)return;
   const box=$("#updated");
-  const format=new Intl.DateTimeFormat(root.lang,{timeZone:"Asia/Shanghai",dateStyle:"long",timeStyle:"short",hourCycle:"h23"});
+  const timeZone="Asia/Shanghai";
+  const format=new Intl.DateTimeFormat(root.lang,{timeZone,dateStyle:"long"});
   box.textContent=t("网站更新于 ","Site updated ");
   const date=add(box,"time",format.format(publishedAt));
-  date.dateTime=publishedAt.toISOString();
-  date.title=publishedAt.toLocaleString(root.lang,{timeZone:"Asia/Shanghai",timeZoneName:"short"});
+  date.dateTime=publishedAt.toLocaleDateString("sv-SE",{timeZone});
   box.hidden=false;
 }
 function render() {
@@ -397,7 +397,7 @@ function scrollHome() {
 function navigate() {
   render();
   const key=location.hash.slice(1);
-  if(Object.hasOwn(sections,key))document.getElementById(key).scrollIntoView();
+  if(Object.hasOwn(sections,key) && document.getElementById(key))document.getElementById(key).scrollIntoView();
   else scrollHome();
 }
 window.addEventListener("hashchange",navigate);
