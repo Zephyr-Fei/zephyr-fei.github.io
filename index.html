@@ -16,9 +16,9 @@
   </script>
   <link rel="preload" as="image" href="assets/guardians.webp" fetchpriority="high">
   <link rel="icon" href="assets/mark.svg?v=zephyr1">
-  <link rel="stylesheet" href="assets/site.css?v=library1">
+  <link rel="stylesheet" href="assets/site.css?v=compact2">
   <script defer src="content.js?v=library1"></script>
-  <script defer src="assets/site.js?v=library1"></script>
+  <script defer src="assets/site.js?v=compact2"></script>
   <script defer src="assets/hopf.js?v=zephyr1"></script>
 </head>
 <body>
@@ -61,7 +61,6 @@
       </div>
     </header>
     <main id="pages">
-      <div id="crumbs" hidden></div>
       <div class="library-head">
         <h1 id="title"></h1>
         <button type="button" id="choose" hidden></button>
@@ -72,17 +71,11 @@
       </div>
       <div id="view-thoughts" hidden></div>
       <div id="view-notes" hidden>
-        <div id="search-tools">
-          <div class="search-line" role="search">
-            <label class="search-field">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-              <input type="search" id="note-query" autocomplete="off" aria-controls="catalog">
-            </label>
-            <select id="term" aria-controls="catalog"></select>
-          </div>
-          <div id="subjects" role="group"></div>
-          <div class="result-info"><span id="matches" role="status"></span><button id="reset-search" hidden></button></div>
-        </div>
+        <label class="note-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="note-query" autocomplete="off" aria-controls="catalog">
+        </label>
+        <div id="subjects" role="group"></div>
         <div id="catalog"></div>
         <p id="problem" role="alert"></p>
         <section id="reader" hidden>

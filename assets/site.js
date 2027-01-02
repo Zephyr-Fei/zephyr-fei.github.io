@@ -218,10 +218,7 @@ $("#file").onchange=async event=>{
   }
   readPDF({title:file.name},file);
 };
-$("#dismiss").onclick=()=>{
-  if(location.hash.startsWith("#notes/")&&location.hash.endsWith("/read"))location.hash=location.hash.slice(0,-5);
-  else closePDF();
-};
+$("#dismiss").onclick=closePDF;
 const subjectIcons = {
   analysis:'<path d="M3 20h18M5 3v17M2 16C10 16 9 5 21 5M9 13v7m4-11v11m4-14v14"/>',
   algebra:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/>',
@@ -241,198 +238,131 @@ function semester(term) {
   const [year,season]=term.split("-");
   return season==="fall"?t(year+" 秋季学期","Fall "+year):t(year+" 春季学期","Spring "+year);
 }
-const kinds={lecture:["课程笔记","Lecture notes"],topic:["专题整理","Topics"],exercise:["习题与考试","Exercises & exams"]};
-const rows=data.subjects.flatMap(subject=>subject.courses.map(course=>({subject,course})));
-const papers=rows.flatMap(({course,subject})=>course.notes.map(note=>({course,subject,note})));
-const query=$("#note-query"), termFilter=$("#term");
-const normalize=s=>String(s).normalize("NFKC").toLowerCase().replace(/[\s·—()（）,，\-_.]/g,"");
-const titleText=x=>typeof x==="string"?x:[x?.zh,x?.en].filter(Boolean).join(" ");
-const noteHash=(course,note)=>"#notes/"+course.id+"/"+note.id;
-function routeLink(parent,text,hash,cls=""){
-  const a=add(parent,"a",text,cls);a.href=hash;return a;
-}
-function courseText({course:c,subject:s}){
-  const [y,season]=c.term.split("-"),autumn=season==="fall";
-  const shorthand=c.title.zh.replace("数学分析","数分").replace("高等代数","高代").replace("Ⅰ","一").replace("Ⅱ","二");
-  return [titleText(c.title),titleText(s.name),shorthand,c.term,y+"年"+(autumn?"秋季学期":"春季学期"),
-    y+(autumn?"秋":"春"),autumn?"Fall "+y:"Spring "+y].join(" ");
+function paper(parent,course,note) {
+  const title=words(note.title).trim();
+  if(!title)return;
+  const pdf=safeURL(note.pdf), source=safeURL(note.source);
+  const article=add(parent,"article","","paper");
+  article.dataset.note=note.id;
+  const fullTitle=words(course.title)+t(" · "," — ")+title;
+  add(article,"h3",fullTitle);
+  const other=t("en","zh");
+  if(note.title[other] && note.title[pref.lang]) {
+    const subtitle=course.title[other]+t(" — "," · ")+note.title[other];
+    add(article,"p",subtitle,"translation").lang=other;
+  }
+  const language={zh:t("中文","Chinese"),en:t("英文","English")}[note.language];
+  const meta=[semester(course.term),language,pdf?"PDF":"",words(note.status)];
+  add(article,"p",meta.filter(Boolean).join("　·　"),"paper-meta");
+  if(pdf || source) {
+    const actions=add(article,"div","","actions");
+    if(pdf) {
+      const read=add(actions,"a",t("在线阅读","Read online"));
+      read.href=pdf;
+      read.append(icon("open"));
+      read.onclick=e=>{
+        if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
+        e.preventDefault();readPDF(note);
+      };
+      const download=add(actions,"a",t("下载 PDF","Download PDF"));
+      download.href=pdf;
+      download.download="";
+      download.append(icon("download"));
+    }
+    if(source)link(actions,t("LaTeX 源码","LaTeX source"),source);
+  }
+  if(note.errata?.length){
+    add(article,"p",t("勘误　","Errata  ")+note.errata.map(words).join("\n"),"corrections");
+  }
 }
 const topicNames={"实数完备性":"Completeness","确界定理":"Supremum theorem","区间套":"Nested intervals","柯西准则":"Cauchy criterion","有限覆盖":"Finite covers","向量空间":"Vector spaces","矩阵的秩":"Matrix rank","行列式":"Determinants","线性方程组":"Linear systems"};
-function tagLabel(tag){return t(tag,Object.hasOwn(topicNames,tag)?topicNames[tag]:tag)}
-function filterLink(parent,tag){
-  const b=add(parent,"button",tagLabel(tag));
-  b.onclick=()=>{query.value=tagLabel(tag);subjectFilter="all";termFilter.value="";
-    if(location.hash==="#notes"){notes();scrollHome()}else location.hash="notes"};
-}
-function related(note,course) {
-  return papers.filter(r=>r.note!==note).map(r=>({...r,weight:
-    (r.course===course?5:0)+(r.note.tags||[]).filter(k=>note.tags?.includes(k)).length}))
-    .filter(r=>r.weight>0).sort((a,b)=>b.weight-a.weight).slice(0,3);
-}
-function shareButton(box,hash) {
-  const b=add(box,"button",t("分享","Share"));
-  b.append(icon("share"));
-  b.onclick=async()=>{
-    const url=new URL(hash,location.href).href;
-    try{
-      await navigator.clipboard.writeText(url);
-      b.textContent=t("链接已复制","Link copied");
-      setTimeout(()=>b.replaceChildren(t("分享","Share"),icon("share")),1800);
-    }catch{window.prompt(t("复制这条笔记链接","Copy this link"),url)}
-  };
-}
-function paper(parent,course,note,detail=false,showCourse=false){
-  const article=add(parent,"article","","paper"),hash=noteHash(course,note);
-  if(showCourse)routeLink(article,words(course.title),"#notes/"+course.id,"course-label");
-  if(!detail)routeLink(add(article,"h3"),words(note.title),hash,"note-link");
-  const alt=note.title[t("en","zh")];
-  if(alt && alt!==words(note.title))add(article,"p",alt,"translation").lang=t("en","zh");
-  const language={zh:t("中文","Chinese"),en:t("英文","English")}[note.language];
-  const meta=[semester(course.term),language,note.pdf?"PDF":"",words(note.status),
-    note.updated?t("修订于 ","Revised ")+note.updated:""];
-  add(article,"p",meta.filter(Boolean).join("  ·  "),"paper-meta");
-  if(note.tags?.length){
-    const tags=add(article,"div","","tags");
-    for(const k of note.tags)filterLink(tags,k);
-  }
-  const actions=add(article,"div","","actions");
-  const pdf=safeURL(note.pdf),source=safeURL(note.source);
-  if(pdf){
-    const read=routeLink(actions,t("在线阅读","Read online"),hash+"/read");
-    read.prepend(icon("notes"));
-    if(location.hash===read.hash)read.onclick=e=>{e.preventDefault();readPDF(note)};
-    const download=routeLink(actions,t("下载 PDF","Download PDF"),pdf);
-    download.download="";download.append(icon("download"));
-  }
-  if(source)link(actions,t("LaTeX 源码","LaTeX source"),source);
-  shareButton(actions,hash);
-  if(!detail){
-    const more=routeLink(actions,t("详情与勘误","Details & errata"),hash);
-    if(note.errata?.length)more.append(" ("+note.errata.length+")");
-    return;
-  }
-  const corrections=add(parent,"section","","note-more");
-  add(corrections,"h2",t("勘误记录","Errata"));
-  if(note.errata?.length){
-    for(const correction of note.errata)add(corrections,"p",words(correction));
-  }else add(corrections,"p",t("暂无勘误","No corrections recorded."),"pending");
-  const list=related(note,course);
-  if(list.length){
-    const box=add(parent,"section","","note-more");
-    add(box,"h2",t("相关笔记","Related notes"));
-    for(const item of list)routeLink(box,words(item.note.title)+"  →",noteHash(item.course,item.note));
-  }
-}
-function courseRow(section,c){
-  const a=routeLink(section,"","#notes/"+c.id,"course-row");
-  add(a,"span",words(c.title));const n=c.notes.length;
-  add(a,"small",semester(c.term)+"   ·   "+(n?t(n+" 份",n+(n===1?" note":" notes")):t("待更新","Coming soon")));
-  a.append(icon("right"));
+const query=$("#note-query");
+const expandedCourses=new Set();
+const normalize=s=>s.normalize("NFKC").toLowerCase().replace(/[\s·—(),，\-_.]/g,"");
+function courseWords(s,c){
+  const [year,season]=c.term.split("-");
+  const zh=c.title.zh.replace("Ⅰ","一").replace("Ⅱ","二");
+  const short=zh.replace("数学分析","数分").replace("高等代数","高代");
+  const term=season==="fall"?"秋":"春";
+  return [s.name.zh,s.name.en,c.title.zh,c.title.en,zh,short,c.term,year+"年"+term+"季学期",year+term,
+    (season==="fall"?"Fall ":"Spring ")+year].join(" ");
 }
 function catalog(){
-  const box=$("#catalog");box.replaceChildren();
-  const terms=query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
-  const match=content=>terms.every(k=>normalize(content).includes(k));
-  const chosen=termFilter.value;
-  let count=0;
+  const box=$("#catalog");
+  const keys=query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+  const matches=str=>keys.every(k=>normalize(str).includes(k));
+  box.replaceChildren();
   for(const subject of data.subjects){
-    if(subjectFilter!=="all" && subject.id!==subjectFilter)continue;
-    const sec=document.createElement("section");sec.className="subject";
-    const heading=add(sec,"h2",words(subject.name));heading.prepend(icon(subject.id));
+    if(subjectFilter!=="all" && subjectFilter!==subject.id)continue;
+    const section=add(box,"section","","subject");
+    const heading=add(section,"h2",words(subject.name));
+    heading.prepend(icon(subject.id));
+    if(!subject.courses.length && !keys.length){
+      section.classList.add("reserved");
+      add(section,"small",t("暂无课程","No courses yet"));
+    }
     for(const course of subject.courses){
-      if(chosen && chosen!==course.term)continue;
-      const base=courseText({subject,course});
-      if(!terms.length){courseRow(sec,course);count++;continue}
-      const hits=course.notes.filter(n=>match([base,titleText(n.title),n.keywords,...(n.tags||[]).flatMap(k=>[k,Object.hasOwn(topicNames,k)?topicNames[k]:""]),...kinds[n.kind],n.updated].join(" ")));
-      if(!hits.length && match(base)){courseRow(sec,course);count++}
-      for(const n of hits){paper(sec,course,n,false,true);count++}
+      const base=courseWords(subject,course);
+      const hits=!keys.length||matches(base)?course.notes:course.notes.filter(n=>{
+        const tags=(n.tags||[]).flatMap(k=>[k,Object.hasOwn(topicNames,k)?topicNames[k]:""]);
+        return matches([base,n.title.zh,n.title.en,n.keywords,...tags].join(" "));
+      });
+      if(!hits.length&&!matches(base))continue;
+      const item=add(section,"details");
+      item.dataset.course=course.id;
+      item.open=keys.length>0||expandedCourses.has(course.id);
+      item.ontoggle=()=>{
+        if(keys.length || !item.isConnected)return;
+        if(item.open)expandedCourses.add(course.id);
+        else expandedCourses.delete(course.id);
+      };
+      const line=add(item,"summary");
+      add(line,"span",words(course.title));
+      add(line,"small",semester(course.term));
+      line.append(icon("down"));
+      const list=add(item,"div","","papers");
+      for(const note of hits)paper(list,course,note);
+      if(!list.childElementCount)add(list,"p",t("暂未发布笔记","No notes published yet"),"pending");
     }
-    if(!subject.courses.length && !terms.length && !chosen){
-      sec.classList.add("reserved");add(sec,"small",t("暂无课程","No courses yet"));
-    }
-    if(sec.childElementCount>1)box.append(sec);
+    if(section.childElementCount===1)section.remove();
   }
-  const filtering=terms.length||chosen||subjectFilter!=="all";
-  $("#reset-search").hidden=!filtering;
-  $("#matches").textContent=filtering?t("共 "+count+" 项",count+(count===1?" result":" results")):"";
-  if(!box.childElementCount)add(box,"p",t("没有匹配的资料，试试其他关键词或学期。","No matches. Try a different term or keyword."),"empty");
-}
-function coursePage(box,c) {
-  const alternate=c.title[t("en","zh")];
-  if(alternate && alternate!==words(c.title))add(box,"p",alternate,"translation").lang=t("en","zh");
-  add(box,"p",[semester(c.term),words(data.education[0]?.school)].filter(Boolean).join("   ·   "),"course-info");
-  const index=add(box,"div","","section-index");
-  for(const [kind,labels] of Object.entries(kinds)){
-    const list=c.notes.filter(n=>n.kind===kind);
-    const section=add(box,"section","","chapter");
-    const jump=add(index,"button",t(...labels)+t("（"+list.length+"）"," ("+list.length+")"));
-    jump.onclick=()=>{section.scrollIntoView({block:"start"});section.focus({preventScroll:true})};
-    section.tabIndex=-1;
-    const head=add(section,"h2",t(...labels));
-    head.prepend(icon({lecture:"notes",topic:"topic",exercise:"pen"}[kind]));
-    if(!list.length)add(section,"p",t("暂未发布","Nothing published yet"),"pending");
-    for(const n of list)paper(section,c,n);
+  if(!box.childElementCount){
+    const empty=add(box,"p",t("没有找到匹配的笔记。 ","No matching notes. "),"empty");
+    empty.setAttribute("role","status");
+    add(empty,"button",t("清除筛选","Clear filters")).onclick=()=>{
+      subjectFilter="all";query.value="";notes();query.focus();
+    };
   }
 }
-function notes(){
-  const [,cid,nid,mode]=location.hash.slice(1).split("/");
-  const active=location.hash==="#notes"||location.hash.startsWith("#notes/");
-  const nested=active&&!!cid;
-  $("#choose").hidden=!active||nested;
+query.oninput=()=>{closePDF();$("#problem").textContent="";catalog()};
+function notes() {
+  query.placeholder=t("搜索课程、笔记、学期或知识点","Search courses, notes, terms or topics");
+  hint(query,query.placeholder);
   $("#choose").replaceChildren(icon("folder"),t("打开本地 PDF","Open local PDF"));
   $("#external").replaceChildren(t("在新标签页打开","Open in new tab"),icon("open"));
-  $("#dismiss").textContent=t("关闭","Close");$("#pdf").title=t("PDF 阅读器","PDF reader");
+  $("#dismiss").textContent=t("关闭","Close");
+  $("#pdf").title=t("PDF 阅读器","PDF reader");
   $("#problem").textContent="";
-  $("#search-tools").hidden=!!nested;
-  const crumbs=$("#crumbs");crumbs.replaceChildren();crumbs.hidden=!nested;
-  if(!active)return;
-  if(nested){
-    const box=$("#catalog");box.replaceChildren();
-    const row=rows.find(r=>r.course.id===cid), course=row?.course;
-    const note=course?.notes.find(n=>n.id===nid);
-    routeLink(crumbs,t("全部笔记","All notes"),"#notes").onclick=()=>{query.value="";termFilter.value="";subjectFilter="all"};
-    if(!course || (nid && !note)){
-      add(box,"p",t("找不到这份资料。","This resource is unavailable."),"empty");return;
-    }
-    const subject=add(crumbs,"button",words(row.subject.name));
-    subject.onclick=()=>{query.value="";termFilter.value="";subjectFilter=row.subject.id;location.hash="notes"};
-    if(nid)routeLink(crumbs,words(course.title),"#notes/"+cid);
-    $("#title").textContent=words((note||course).title);
-    document.title=$("#title").textContent+" · Zephyr";
-    if(!note)coursePage(box,course);
-    else{
-      paper(box,course,note,true);
-      if(mode==="read"&&note.pdf){
-        if(currentNote!==note)readPDF(note);
-        else $("#filename").textContent=words(note.title);
-      }
-    }
-    return;
-  }
-  query.placeholder=t("搜索课程、标题或知识点","Search notes…");
-  hint(query,t("搜索课程、标题或知识点","Search courses, titles or topics"));
-  hint(termFilter,t("选择学期","Filter by semester"));
-  const saved=termFilter.value;termFilter.replaceChildren();
-  add(termFilter,"option",t("全部学期","All semesters")).value="";
-  for(const term of new Set(rows.map(r=>r.course.term)))add(termFilter,"option",semester(term)).value=term;
-  termFilter.value=saved;
-  query.oninput=termFilter.onchange=()=>{closePDF();catalog()};
-  $("#reset-search").textContent=t("清除筛选","Clear filters");
-  $("#reset-search").onclick=()=>{query.value="";termFilter.value="";subjectFilter="all";closePDF();notes();query.focus()};
-  const filters=$("#subjects");filters.setAttribute("aria-label",t("按学科筛选","Filter by subject"));
+  if(currentNote)$("#filename").textContent=words(currentNote.title);
+  const filters=$("#subjects");
+  filters.setAttribute("aria-label",t("按学科筛选","Filter by subject"));
   filters.replaceChildren();
-  for(const subject of [{id:"all",name:t("全部","All")},...data.subjects]){
-    const b=add(filters,"button",words(subject.name));
-    b.setAttribute("aria-pressed",String(subject.id===subjectFilter));b.setAttribute("aria-controls","catalog");
-    b.onclick=()=>{subjectFilter=subject.id;closePDF();notes();$("#subjects [aria-pressed=true]").focus({preventScroll:true})};
+  for(const subject of [{id:"all",name:t("全部","All")},...data.subjects]) {
+    const button=add(filters,"button",words(subject.name));
+    button.type="button";
+    button.setAttribute("aria-pressed",String(subject.id===subjectFilter));
+    button.setAttribute("aria-controls","catalog");
+    button.onclick=()=>{
+      if(subjectFilter===subject.id)return;
+      subjectFilter=subject.id;
+      closePDF();
+      $("#problem").textContent="";
+      for(const b of filters.children)b.setAttribute("aria-pressed",String(b===button));
+      catalog();
+    };
   }
   catalog();
 }
-Object.assign(icons,{
-  right:'<path d="m9 5 7 7-7 7"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4m-6 6 6 4"/>',
-  topic:'<path d="M12 2 2 8l10 6 10-6zM2 12l10 6 10-6M2 16l10 6 10-6"/>',
-  pen:'<path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4M13 21h8"/>'
-});
 
 // Read the deployed site's timestamp, never the visitor's current clock.
 let publishedAt;
@@ -505,9 +435,22 @@ function scrollHome() {
 }
 function navigate() {
   closePDF();
-  render();
-  if(currentNote)return;
   const key=location.hash.slice(1);
+  const [page,cid,nid,mode]=key.split("/");
+  if(page==="notes" && cid){
+    subjectFilter="all";query.value="";expandedCourses.add(cid);
+  }
+  render();
+  // Older course and note bookmarks open the corresponding entry in the list.
+  if(page==="notes" && cid){
+    const item=Array.from($("#catalog").querySelectorAll("details")).find(el=>el.dataset.course===cid);
+    const article=item && Array.from(item.querySelectorAll(".paper")).find(el=>el.dataset.note===nid);
+    if(article && mode==="read"){
+      const course=data.subjects.flatMap(s=>s.courses).find(c=>c.id===cid);
+      readPDF(course.notes.find(n=>n.id===nid));return;
+    }
+    if(item){(article||item).scrollIntoView({block:"start"});return}
+  }
   if(Object.hasOwn(sections,key) && document.getElementById(key))document.getElementById(key).scrollIntoView();
   else scrollHome();
 }

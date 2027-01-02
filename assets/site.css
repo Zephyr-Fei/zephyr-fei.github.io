@@ -307,9 +307,17 @@ select{width:49%}
 .subject h2{display:flex;gap:.7rem;align-items:center;font:500 1.7rem/1.3 var(--serif)}
 .subject h2 svg{color:var(--ink);width:1.28rem;height:1.28rem;stroke-width:1.5}
 [lang=zh-CN] .subject h2{font-size:1.3rem;font-weight:600;letter-spacing:.055em}
+.subject details{margin-left:2rem;border-bottom:1px solid color-mix(in srgb,var(--line) 74%,transparent)}
+.subject details:first-of-type{margin-top:.55rem}
+.subject summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.35rem 1.1rem;cursor:pointer;padding:.85rem 0;line-height:1.5;list-style:none}
+.subject summary::-webkit-details-marker{display:none}
+.subject summary:hover,.subject details[open] summary{color:var(--ink)}
+.subject summary svg{color:var(--ink);width:1rem;height:1rem}
+.subject details[open] summary svg{transform:rotate(180deg)}
 .subject small{font:.86rem/1.55 var(--sans);font-variant-numeric:tabular-nums}
 .subject.reserved{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .subject.reserved+.reserved{margin-top:1.45rem}
+.papers{margin:0 0 1.15rem .1rem;padding-left:1rem;border-left:2px solid var(--mist)}
 .paper+.paper{margin-top:1.25rem;border-top:1px dashed var(--line);padding-top:1.25rem}
 .paper h3{font-weight:600;font-size:1.14rem;line-height:1.55}
 .paper p{margin:.22rem 0;line-height:1.6}
@@ -322,13 +330,19 @@ select{width:49%}
 #reader .actions{font-family:var(--sans);font-size:.94rem}
 @container (max-width:42rem) {
   #subjects{column-gap:1.05rem}
+  .subject summary{column-gap:.6rem}
+  .subject details{margin-left:0}
 }
 @container (max-width:31rem) {
+  .subject summary{grid-template-columns:minmax(0,1fr) auto;row-gap:.18rem;padding:.75rem 0}
+  .subject summary small{grid-column:1}
+  .subject summary svg{grid-column:2;grid-row:1/3}
   .subject+.subject{margin-top:1.6rem}
   .subject h2{font-size:1.55rem}
   .subject.reserved small{font-size:.8rem}
   #subjects{gap:.12rem 1rem}
   #subjects button{font-size:.87rem}
+  .papers{padding-left:.7rem}
 }
 /* Margins for small screens, larger text and the long English subject labels. */
 [data-page=notes] #sky :is(.rose,.stokes,.polar){opacity:.1}
@@ -353,58 +367,11 @@ select{width:49%}
   [lang=en] #subjects{column-gap:6px}
   [lang=en] #subjects button{font-size:12.8px}
 }
-/* The subject index and each course use the same margin and rules as the biography. */
-.search-line,.search-field,.course-row,.chapter h2,.result-info,#crumbs,.tags,.section-index{display:flex;align-items:center}
-.search-line{gap:.8rem;margin:.45rem 0 1.08rem;font:.94rem/1.5 var(--sans)}
-.search-line select,.search-field{background:color-mix(in srgb,var(--bg) 67%,transparent);border:1px solid var(--line);border-radius:7px;color:var(--text);height:2.9rem}
-.search-line select{width:auto;max-width:45%}
-.search-field{flex:1;min-width:0;gap:.65rem;padding:0 .9rem;color:var(--muted)}
-.search-field:focus-within{border-color:var(--ink);box-shadow:0 0 0 2px var(--wash)}
-#note-query{width:100%;min-width:0;border:none;outline:0;background:transparent;font:inherit;color:var(--text);height:100%;padding:0}
+
+.note-search{display:flex;align-items:center;gap:.65rem;margin:.3rem 0 1.05rem;padding:0 .9rem;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--bg) 65%,transparent);color:var(--muted);font:.95rem/1.5 var(--sans)}
+.note-search:focus-within{border-color:var(--ink);box-shadow:0 0 0 2px var(--wash)}
+#note-query{width:100%;min-width:0;height:2.7rem;padding:0;border:none;outline:none;background:transparent;font:inherit;color:var(--text)}
 #note-query::placeholder{color:var(--muted)}
-.result-info{gap:1em;font:.87rem/1.5 var(--sans);color:var(--muted)}
-.result-info:has(#matches:not(:empty)){margin-top:1rem}
-.course-row{gap:1rem;margin-left:2rem;padding:.88rem 0;color:var(--text);border-bottom:1px solid var(--line);line-height:1.5}
-.course-row:first-of-type{margin-top:.55rem}
-.course-row small{margin-left:auto;white-space:pre-wrap}
-.course-row svg{color:var(--ink);margin:0;transition:transform .16s}
-.course-row:hover{color:var(--ink);text-decoration:none}
-.course-row:hover svg{transform:translateX(3px)}
-#crumbs,.section-index,.tags{gap:.3rem 1rem;flex-wrap:wrap;font:.91rem/1.6 var(--sans)}
-#crumbs{margin-bottom:1.2rem}
-#crumbs>*+*::before{content:"/";color:var(--muted);margin-right:.9rem}
-#crumbs button{gap:0}
-#crumbs:not([hidden])+.library-head #title{font-size:clamp(1.65rem,5cqi,2.45rem);line-height:1.35;margin:0}
-#crumbs:not([hidden])~#view-notes #catalog{margin-top:.4rem}
-.course-info{margin:.65rem 0 1.25rem;font:.93rem/1.6 var(--sans);color:var(--muted)}
-.section-index{gap:.7rem 1.4rem;padding-block:.8em;border-block:1px solid var(--line)}
-.chapter,.note-more{margin-top:2rem;scroll-margin-top:1.5rem}
-.chapter h2,.note-more h2{font:600 1.24rem/1.45 var(--body);gap:.65rem;margin-bottom:.7rem}
-.chapter h2 svg{width:1.2rem;color:var(--ink)}
-.chapter .pending,.chapter .paper{margin-left:1.88rem}
-.chapter .paper,.subject .paper{margin-top:1rem}
-.chapter:has(.pending){display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.9rem;margin-top:1.45rem}
-.chapter:has(.pending) h2{margin:0}
-.note-link{color:var(--fg)}
-.course-label{display:inline-block;font:.86rem/1.4 var(--sans);margin-bottom:.35rem}
-.tags{gap:.35rem .6rem;margin:.75rem 0 .95rem;font-size:.8rem}
-.tags button{background:color-mix(in srgb,var(--mist) 26%,transparent);padding:.12rem .6rem;border-radius:4px;color:var(--fg)}
-.paper .actions a,.paper .actions button{display:inline-flex;align-items:center;gap:.25rem;min-height:1.9rem}
-.paper .actions svg{width:1.08em;height:1.08em;margin:0}
-.paper .actions a:first-child{font-weight:600}
-.note-more{border-top:1px solid var(--line);padding-top:1.35rem}
-.note-more a,.note-more p{display:block;margin:.45rem 0}
-@container(max-width:34rem){
-  .course-row{margin-left:0;display:grid;grid-template-columns:1fr auto;gap:.18rem}
-  .course-row small{grid-column:1;margin-left:0}
-  .course-row svg{grid-column:2;grid-row:1/3}
-  .chapter .paper{margin-left:0}
-  .section-index{gap:.55rem 1rem}
-  .search-line{flex-wrap:wrap;gap:.55rem}
-  .search-line select{font-size:.86rem;padding-inline:.3rem}
-  .search-field{flex-basis:14rem}
-  .search-line select{max-width:100%}
-  .chapter h2,.note-more h2{font-size:1.1rem}
-  #crumbs{gap:.35rem .6rem}
-  #crumbs>*+*::before{margin-right:.6rem}
-}
+#catalog details,.paper{scroll-margin-top:1.6rem}
+#catalog .empty{border:none;padding:1rem 0}
+.paper .corrections{color:var(--muted);font-size:.9rem}
